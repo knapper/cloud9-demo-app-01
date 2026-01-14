@@ -1,15 +1,25 @@
 {
-    "compatibilities": [
-        "EC2",
-        "FARGATE"
-    ],
+    "taskDefinitionArn": "arn:aws:ecs:us-east-1:695417311433:task-definition/task-for-portfolio:1",
     "containerDefinitions": [
         {
+            "name": "portfolio",
+            "image": "portfolio:latest",
             "cpu": 0,
+            "portMappings": [
+                {
+                    "name": "portfolio-3000-tcp",
+                    "containerPort": 3000,
+                    "hostPort": 3000,
+                    "protocol": "tcp",
+                    "appProtocol": "http"
+                }
+            ],
+            "essential": true,
             "environment": [],
             "environmentFiles": [],
-            "essential": true,
-            "image": "portfolio:latest",
+            "mountPoints": [],
+            "volumesFrom": [],
+            "ulimits": [],
             "logConfiguration": {
                 "logDriver": "awslogs",
                 "options": {
@@ -20,30 +30,16 @@
                 },
                 "secretOptions": []
             },
-            "mountPoints": [],
-            "name": "portfolio",
-            "portMappings": [
-                {
-                    "appProtocol": "http",
-                    "containerPort": 3000,
-                    "hostPort": 3000,
-                    "name": "portfolio-3000-tcp",
-                    "protocol": "tcp"
-                }
-            ],
-            "systemControls": [],
-            "ulimits": [],
-            "volumesFrom": []
+            "systemControls": []
         }
     ],
-    "cpu": "1024",
-    "executionRoleArn": "arn:aws:iam::379402500969:role/LabRole",
     "family": "task-for-portfolio",
-    "memory": "3072",
+    "taskRoleArn": "arn:aws:iam::695417311433:role/LabRole",
+    "executionRoleArn": "arn:aws:iam::695417311433:role/LabRole",
     "networkMode": "awsvpc",
-    "placementConstraints": [],
-    "registeredAt": "2025-09-05T20:38:35.064Z",
-    "registeredBy": "arn:aws:sts::379402500969:assumed-role/voclabs/user4337284=Test_Student",
+    "revision": 1,
+    "volumes": [],
+    "status": "ACTIVE",
     "requiresAttributes": [
         {
             "name": "com.amazonaws.ecs.capability.logging-driver.awslogs"
@@ -67,17 +63,22 @@
             "name": "com.amazonaws.ecs.capability.docker-remote-api.1.29"
         }
     ],
+    "placementConstraints": [],
+    "compatibilities": [
+        "EC2",
+        "MANAGED_INSTANCES",
+        "FARGATE"
+    ],
     "requiresCompatibilities": [
         "FARGATE"
     ],
-    "revision": 1,
+    "cpu": "1024",
+    "memory": "3072",
     "runtimePlatform": {
         "cpuArchitecture": "X86_64",
         "operatingSystemFamily": "LINUX"
     },
-    "status": "ACTIVE",
-    "taskDefinitionArn": "arn:aws:ecs:us-east-1:379402500969:task-definition/task-for-portfolio:1",
-    "taskRoleArn": "arn:aws:iam::379402500969:role/LabRole",
-    "volumes": [],
+    "registeredAt": "2026-01-14T17:19:07.906Z",
+    "registeredBy": "arn:aws:sts::695417311433:assumed-role/voclabs/user4384290=Natanael_Almonte_Baez",
     "tags": []
 }
